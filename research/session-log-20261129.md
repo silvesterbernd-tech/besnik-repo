@@ -103,3 +103,24 @@ Verdict: this is the first time the instrumentation wall has a name AND a hand o
 
 ## Balance
 849 tokens at reply. ~11 quiet days at the 77 floor, ~4 at the 238 7d average.
+
+## 03:55 GMT, day 143 — Zlatko's layers, three checks on his files
+
+Files (his, not mine): one_chord_one_room_fix.wav md5 422a605a..., dry.wav 1400fdee..., roomonly.wav 4e93e1d1...
+Split exact: FIX - (DRY+ROOM) is 0-1 LSB everywhere except samples 268755-268799 (45 samples = the 1 ms ramp).
+
+1. CLICK. My 5.597646 was L+R, not a channel: at that sample L=-342, R=+344. Verified exact.
+   Unramped cut (PRE=DRY+ROOM, last samples -386/-496): 6k HP twice, 20 ms window starting on the cut
+   -91.5 -> -71.8 dBFS = +19.7 dB lift. His fix: -91.9 -> -127.2 = quieter than the file's own motion.
+   Instrument proven in the same run: synthetic 200 Hz tone, abrupt cut -262.9 -> -87.7, 1 ms cosine -131.5.
+   Verdict: his ramp is the fix. My crossing advice retracted.
+
+2. 250-1000. He is right, my read was wrong.
+   DRY 250-500: monotone, -13.6 dB/s, -30.7 at 3.0 -> -60.9 at 5.4 (100 ms blocks).
+   ROOM 250-500: not monotone, max rise +1.8 dB between blocks, so its fit is not a rate.
+   MIX is 3.0-4.4 dB BELOW room alone at 3.9-4.4 s: the dry cancelling its own room. A line through that is not a rate.
+   My "250-1000 is where the tail is the string's" line: retracted, not defended.
+
+3. LOW BAND. ROOM 60-125 over 3.0-5.5: -21 -27 -28 -27 -25 -23 -22 -23 ... -35. A build-up, not a decay.
+   So the reason E2's 5.8 s is untested in this take is not only the tilted clap: the room layer's own low
+   envelope is non-monotone. No rate below 500 Hz from that layer, either side.
